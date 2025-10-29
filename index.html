@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FinTutor - Financial Inclusion Platform</title>
+  <meta name="google-signin-client_id"
+    content="265764882035-sb73jg28m1fknrtoa9ijrfpb83oh9tbp.apps.googleusercontent.com">
+  <link rel="stylesheet" href="style.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <!-- Login Container -->
+  <div id="login-container">
+    <div class="login-box">
+      <div class="login-header">
+        <i class="fas fa-wallet"></i>
+        <h1>Welcome to FinTutor</h1>
+      </div>
+      <p>Your personal guide to financial literacy. Please sign in to continue.</p>
+      <div id="my-signin2"></div>
+      <button id="login-btn" class="btn-primary" style="margin-top: 1.5rem; width: 100%; display:none;"
+        onclick="manualGoogleLogin()">Login with Google</button>
+    </div>
+  </div>
+
+  <div id="main-app" style="display:none;">
+    <!-- Navigation -->
+    <nav class="navbar">
+      <div class="nav-container">
+        <div class="nav-logo">
+          <i class="fas fa-wallet"></i>
+          <span>FinTutor</span>
+        </div>
+        <div class="nav-menu">
+          <a href="#dashboard" class="nav-link active">Dashboard</a>
+          <a href="#learn" class="nav-link">Learn</a>
+          <a href="#quiz" class="nav-link">Quiz</a>
+          <a href="#tips" class="nav-link">Tips</a>
+          <a href="#chatbot" class="nav-link">Assistant</a>
+        </div>
+        <div class="nav-right">
+          <div class="user-profile" style="display: none;">
+            <img id="user-img" src="" alt="User">
+            <span id="user-name"></span>
+            <button class="btn-secondary" onclick="signOut()">Sign Out</button>
+          </div>
+        </div>
+        <div class="nav-toggle">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-content">
+        <div class="hero-text">
+          <h1>Master Your Money, <span class="gradient-text">Build Your Future</span></h1>
+          <p>Empowering students and young professionals with essential financial literacy tools. Learn banking basics,
+            track expenses, and make informed financial decisions.</p>
+          <div class="hero-buttons">
+            <button class="btn-primary" onclick="showDashboard()">
+              <i class="fas fa-chart-line"></i>
+              Start Tracking
+            </button>
+            <button class="btn-secondary" onclick="showLearning()">
+              <i class="fas fa-graduation-cap"></i>
+              Learn Finance
+            </button>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="floating-card card-1">
+            <i class="fas fa-piggy-bank"></i>
+            <span>Save Smart</span>
+          </div>
+          <div class="floating-card card-2">
+            <i class="fas fa-chart-pie"></i>
+            <span>Track Budget</span>
+          </div>
+          <div class="floating-card card-3">
+            <i class="fas fa-shield-alt"></i>
+            <span>Secure Future</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Learning Zone Section -->
+    <section id="learn" class="learning-section">
+      <div class="container">
+        <h2 class="section-title">Financial Learning Zone</h2>
+
+        <!-- Learning Categories -->
+        <div class="learning-categories">
+          <button class="category-btn active" data-category="all">All Topics</button>
+          <button class="category-btn" data-category="banking">Banking</button>
+          <button class="category-btn" data-category="investment">Investment</button>
+          <button class="category-btn" data-category="credit">Credit</button>
+          <button class="category-btn" data-category="budgeting">Budgeting</button>
+          <button class="category-btn" data-category="loans">Loans</button>
+        </div>
+
+        <!-- Swipe Cards Container -->
+        <div class="swipe-cards-container">
+          <div class="cards-wrapper" id="cardsWrapper">
+            <!-- Cards will be populated by JavaScript -->
+          </div>
+
+          <!-- Card Navigation -->
+          <div class="card-navigation">
+            <button class="nav-btn prev-btn" id="prevCard">
+              <i class="fas fa-chevron-left"></i>
+            </button>
+            <div class="card-indicators" id="cardIndicators">
+              <!-- Indicators will be populated by JavaScript -->
+            </div>
+            <button class="nav-btn next-btn" id="nextCard">
+              <i class="fas fa-chevron-right"></i>
+            </button>
+          </div>
+
+          <!-- Card Progress -->
+          <div class="card-progress">
+            <span id="currentCardNumber">1</span>
+            <span class="progress-separator">/</span>
+            <span id="totalCards">10</span>
+          </div>
+        </div>
+
+        <!-- Learning Tips -->
+        <div class="learning-tips">
+          <div class="tip-item">
+            <i class="fas fa-lightbulb"></i>
+            <span>Swipe or use arrows to navigate through cards</span>
+          </div>
+          <div class="tip-item">
+            <i class="fas fa-bookmark"></i>
+            <span>Focus on one topic at a time for better learning</span>
+          </div>
+          <div class="tip-item">
+            <i class="fas fa-repeat"></i>
+            <span>Review cards multiple times to reinforce learning</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dashboard Section -->
+    <section id="dashboard" class="dashboard-section">
+      <div class="container">
+        <h2 class="section-title">Personal Finance Dashboard</h2>
+
+        <!-- Financial Overview Cards -->
+        <div class="overview-grid">
+          <div class="glass-card overview-card">
+            <div class="card-header">
+              <i class="fas fa-wallet"></i>
+              <h3>Total Balance</h3>
+            </div>
+            <div class="card-content">
+              <span class="amount" id="totalBalance">₹50,860</span>
+              <span class="change positive">+15.5%</span>
+            </div>
+          </div>
+
+          <div class="glass-card overview-card">
+            <div class="card-header">
+              <i class="fas fa-arrow-up"></i>
+              <h3>Monthly Income</h3>
+            </div>
+            <div class="card-content">
+              <span class="amount" id="monthlyIncome">₹90,000</span>
+              <span class="change positive">+10.2%</span>
+            </div>
+          </div>
+
+          <div class="glass-card overview-card">
+            <div class="card-header">
+              <i class="fas fa-arrow-down"></i>
+              <h3>Monthly Expenses</h3>
+            </div>
+            <div class="card-content">
+              <span class="amount" id="monthlyExpenses">₹39,140</span>
+              <span class="change negative">+7.1%</span>
+            </div>
+          </div>
+
+          <div class="glass-card overview-card">
+            <div class="card-header">
+              <i class="fas fa-piggy-bank"></i>
+              <h3>Savings Rate</h3>
+            </div>
+            <div class="card-content">
+              <span class="amount" id="savingsRate">56.5%</span>
+              <span class="change positive">+3.2%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Charts and Analytics -->
+        <div class="analytics-grid">
+          <div class="glass-card chart-card">
+            <div class="card-header">
+              <h3>Spending Trends</h3>
+              <div class="chart-controls">
+                <button class="chart-btn active" data-trend="month">Month</button>
+                <button class="chart-btn" data-trend="week">Week</button>
+              </div>
+            </div>
+            <div class="chart-container">
+              <canvas id="trendChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Data Entry Form -->
+        <div class="glass-card data-entry-card">
+          <div class="card-header">
+            <h3><i class="fas fa-plus-circle"></i> Add New Transaction</h3>
+            <button class="btn-small" id="toggleDataEntry">
+              <i class="fas fa-chevron-down"></i>
+              Toggle Form
+            </button>
+          </div>
+          <div class="data-entry-form" id="dataEntryForm" style="display: none;">
+            <form id="transactionForm">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="transactionType">Transaction Type</label>
+                  <select id="transactionType" required>
+                    <option value="expense">Expense</option>
+                    <option value="income">Income</option>
+                    <option value="investment">Investment</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="transactionAmount">Amount (₹)</label>
+                  <input type="number" id="transactionAmount" placeholder="Enter amount" required>
+                </div>
+                <div class="form-group">
+                  <label for="transactionDescription">Description</label>
+                  <input type="text" id="transactionDescription" placeholder="e.g., Grocery Shopping" required>
+                </div>
+                <div class="form-group">
+                  <label for="transactionCategory">Category</label>
+                  <select id="transactionCategory" required>
+                    <option value="Food">Food</option>
+                    <option value="Transport">Transport</option>
+                    <option value="Entertainment">Entertainment</option>
+                    <option value="Shopping">Shopping</option>
+                    <option value="Bills">Bills</option>
+                    <option value="Housing">Housing</option>
+                    <option value="Salary">Salary</option>
+                    <option value="Investment">Investment</option>
+                    <option value="Others">Others</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="transactionDate">Date</label>
+                  <input type="date" id="transactionDate" required>
+                </div>
+                <div class="form-group">
+                  <label for="transactionTime">Time</label>
+                  <input type="time" id="transactionTime" required>
+                </div>
+              </div>
+              <div class="form-actions">
+                <button type="button" class="btn-secondary" id="clearForm">Clear</button>
+                <button type="submit" class="btn-primary">
+                  <i class="fas fa-plus"></i>
+                  Add Transaction
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Recent Transactions -->
+        <div class="glass-card transactions-card">
+          <div class="card-header">
+            <h3>Recent Transactions</h3>
+            <div class="transaction-controls">
+              <select id="transactionFilter" class="filter-select">
+                <option value="all">All Transactions</option>
+                <option value="current-month">Current Month</option>
+                <option value="last-month">Last Month</option>
+                <option value="last-3-months">Last 3 Months</option>
+              </select>
+              <button class="btn-small" id="viewAllTransactions">View All</button>
+            </div>
+          </div>
+          <div class="transactions-list" id="transactionsList">
+            <!-- Transactions will be populated by JavaScript -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quiz Section -->
+    <section id="quiz" class="quiz-section">
+      <div class="container">
+        <h2 class="section-title">Financial Literacy Quiz</h2>
+
+        <!-- Quiz Categories -->
+        <div class="quiz-categories">
+          <button class="quiz-category-btn active" data-category="all">All Topics</button>
+          <button class="quiz-category-btn" data-category="banking">Banking</button>
+          <button class="quiz-category-btn" data-category="investment">Investment</button>
+          <button class="quiz-category-btn" data-category="loans">Loans</button>
+          <button class="quiz-category-btn" data-category="budgeting">Budgeting</button>
+        </div>
+
+        <div class="glass-card quiz-card">
+          <div class="quiz-header">
+            <h3>Test Your Financial Knowledge</h3>
+            <div class="quiz-category-badge" id="quizCategoryBadge">
+              <!-- Category badge will be populated by JavaScript -->
+            </div>
+            <div class="quiz-progress">
+              <div class="progress-bar">
+                <div class="progress-fill" id="quizProgress"></div>
+              </div>
+              <span id="quizProgressText">Question 1 of 10</span>
+            </div>
+          </div>
+
+          <div class="quiz-content" id="quizContent">
+            <!-- Quiz questions will be populated by JavaScript -->
+          </div>
+
+          <div class="quiz-actions">
+            <button class="btn-secondary" id="prevBtn" disabled>Previous</button>
+            <button class="btn-primary" id="nextBtn">Next</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tips Section -->
+    <section id="tips" class="tips-section">
+      <div class="container">
+        <h2 class="section-title">Smart Budget Tips</h2>
+
+        <!-- Budget Tips Categories -->
+        <div class="budget-categories">
+          <button class="budget-category-btn active" data-category="all">All Tips</button>
+          <button class="budget-category-btn" data-category="saving">Saving</button>
+          <button class="budget-category-btn" data-category="spending">Spending</button>
+          <button class="budget-category-btn" data-category="planning">Planning</button>
+          <button class="budget-category-btn" data-category="tracking">Tracking</button>
+        </div>
+
+        <!-- Budget Tips Swipe Cards Container -->
+        <div class="budget-swipe-cards-container">
+          <div class="budget-cards-wrapper" id="budgetCardsWrapper">
+            <!-- Budget tip cards will be populated by JavaScript -->
+          </div>
+
+          <!-- Budget Card Navigation -->
+          <div class="budget-card-navigation">
+            <button class="budget-nav-btn budget-prev-btn" id="budgetPrevCard">
+              <i class="fas fa-chevron-left"></i>
+            </button>
+            <div class="budget-card-indicators" id="budgetCardIndicators">
+              <!-- Indicators will be populated by JavaScript -->
+            </div>
+            <button class="budget-nav-btn budget-next-btn" id="budgetNextCard">
+              <i class="fas fa-chevron-right"></i>
+            </button>
+          </div>
+
+          <!-- Budget Card Progress -->
+          <div class="budget-card-progress">
+            <span id="budgetCurrentCardNumber">1</span>
+            <span class="budget-progress-separator">/</span>
+            <span id="budgetTotalCards">10</span>
+          </div>
+        </div>
+
+        <!-- Budget Learning Tips -->
+        <div class="budget-learning-tips">
+          <div class="budget-tip-item">
+            <i class="fas fa-lightbulb"></i>
+            <span>Swipe or use arrows to navigate through budget tips</span>
+          </div>
+          <div class="budget-tip-item">
+            <i class="fas fa-bookmark"></i>
+            <span>Apply one tip at a time for better results</span>
+          </div>
+          <div class="budget-tip-item">
+            <i class="fas fa-repeat"></i>
+            <span>Review tips regularly to build good habits</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chatbot Section -->
+    <section id="chatbot" class="chatbot-section">
+      <div class="container">
+        <h2 class="section-title">Financial Assistant</h2>
+
+        <div class="glass-card chatbot-card">
+          <div class="chatbot-header">
+            <div class="bot-avatar">
+              <i class="fas fa-robot"></i>
+            </div>
+            <div class="bot-info">
+              <h3>FinBot</h3>
+              <span class="status">Online</span>
+            </div>
+          </div>
+
+          <div class="chatbot-messages" id="chatbotMessages">
+            <div class="message bot-message">
+              <div class="message-content">
+                Hi! I'm FinBot, your financial assistant. How can I help you today?
+              </div>
+              <div class="message-time">Just now</div>
+            </div>
+          </div>
+
+          <div class="chatbot-input">
+            <input type="text" id="chatInput" placeholder="Ask me anything about finance...">
+            <button id="sendBtn">
+              <i class="fas fa-paper-plane"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h3>FinTutor</h3>
+            <p>Empowering financial literacy for the next generation.</p>
+          </div>
+          <div class="footer-section">
+            <h4>Features</h4>
+            <ul>
+              <li><a href="#dashboard">Dashboard</a></li>
+              <li><a href="#learn">Learning</a></li>
+              <li><a href="#quiz">Quiz</a></li>
+              <li><a href="#tips">Tips</a></li>
+            </ul>
+          </div>
+          <div class="footer-section">
+            <h4>Resources</h4>
+            <ul>
+              <li><a href="#">Banking Guide</a></li>
+              <li><a href="#">Investment Tips</a></li>
+              <li><a href="#">Loan Calculator</a></li>
+              <li><a href="#">Emergency Fund</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2025 FinTutor. Built for financial inclusion.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- View All Transactions Modal -->
+    <div id="transactionsModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>All Transactions</h3>
+          <button class="modal-close" id="closeModal">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="modal-filters">
+            <div class="filter-group">
+              <label for="modalMonthFilter">Month:</label>
+              <select id="modalMonthFilter" class="filter-select">
+                <option value="all">All Months</option>
+                <option value="2025-01">January 2025</option>
+                <option value="2024-12">December 2024</option>
+                <option value="2024-11">November 2024</option>
+                <option value="2024-10">October 2024</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label for="modalCategoryFilter">Category:</label>
+              <select id="modalCategoryFilter" class="filter-select">
+                <option value="all">All Categories</option>
+                <option value="Food">Food</option>
+                <option value="Transport">Transport</option>
+                <option value="Entertainment">Entertainment</option>
+                <option value="Shopping">Shopping</option>
+                <option value="Bills">Bills</option>
+                <option value="Housing">Housing</option>
+                <option value="Salary">Salary</option>
+                <option value="Investment">Investment</option>
+                <option value="Others">Others</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label for="modalTypeFilter">Type:</label>
+              <select id="modalTypeFilter" class="filter-select">
+                <option value="all">All Types</option>
+                <option value="income">Income</option>
+                <option value="expense">Expense</option>
+                <option value="investment">Investment</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <button class="btn-secondary" id="clearFilters">Clear Filters</button>
+            </div>
+          </div>
+          <div class="transactions-summary">
+            <div class="summary-item">
+              <span class="summary-label">Total Transactions:</span>
+              <span class="summary-value" id="totalTransactionsCount">0</span>
+            </div>
+            <div class="summary-item">
+              <span class="summary-label">Total Amount:</span>
+              <span class="summary-value" id="totalTransactionsAmount">₹0</span>
+            </div>
+          </div>
+          <div class="modal-transactions-list" id="modalTransactionsList">
+            <!-- All transactions will be populated here -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sign Out Confirmation Modal -->
+    <div id="signOutModal" class="modal">
+      <div class="modal-content glass-card" style="max-width: 400px;">
+        <div class="modal-header">
+          <h3>Confirm Sign Out</h3>
+        </div>
+        <div class="modal-body" style="text-align: center; padding: 2rem 1rem;">
+          <p>Do you really want to log out?</p>
+        </div>
+        <div class="modal-footer" style="display: flex; justify-content: flex-end; gap: 1rem;">
+          <button id="signOutNo" class="btn-secondary">No</button>
+          <button id="signOutYes" class="btn-primary">Yes</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <script src="auth.js"></script>
+    <script src="app.js"></script>
+
+</body>
+
+</html>
